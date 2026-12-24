@@ -7,6 +7,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- **Security CI failed on new npm advisories**: the weekly `npm audit --audit-level=high` had been red since 2026-10-12 because of advisories against dev and build dependencies (none shipped in the extension bundle). `vite` moves to ^8.4.5, `vitest` / `@vitest/coverage-v8` to ^4.1.12, and `happy-dom` to ^21.0.4 (a major bump: 20.x has no fix for two of its advisories). The lockfile also resolves `source-map-js` 1.3.0, `ws` 8.23.4, and `semver` 7.8.6. `npm audit` reports 0 vulnerabilities. The lockfile was updated with npm 11.20, because npm 10.9.9 also crashes in `audit fix` (`Cannot read properties of null (reading 'edgesOut')`).
+
 ## [0.4.0] — 2026-09-29 — one score scale, honest ML metrics, and real demo assets
 
 ### Added
